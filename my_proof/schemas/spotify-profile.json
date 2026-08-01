@@ -1,0 +1,27 @@
+{
+  "type": "object",
+  "required": ["userId", "email", "profile", "listening"],
+  "properties": {
+    "userId": {"type": "string"},
+    "email": {"type": "string", "format": "email"},
+    "profile": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {"type": "string"},
+        "locale": {"type": "string"},
+        "country": {"type": "string"},
+        "product": {"type": "string"}
+      }
+    },
+    "listening": {
+      "type": "object",
+      "required": ["topArtists", "recentTracks", "genres"],
+      "properties": {
+        "topArtists": {"type": "array", "items": {"type": "string"}},
+        "recentTracks": {"type": "array", "items": {"type": "string"}},
+        "genres": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}
